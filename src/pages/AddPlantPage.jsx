@@ -150,7 +150,7 @@ export function AddPlantPage() {
             src={close}
             alt="Close icon"
             className="cursor-pointer"
-            onClick={() => navigate(`/?filter=${previousFilter || "all"}`)}
+            onClick={() => navigate(`/myplants/?filter=${previousFilter || "all"}`)}
           />
         </div>
 

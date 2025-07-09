@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { PlantList } from "../components/PlantList";
 import { NavBar } from "../components/Navbar";
 import { FilterBar } from "../components/FilterBar";
+import { BlankSlate } from "../components/BlankSlate";
 
 export function HomePage() {
   const location = useLocation();
@@ -96,7 +97,11 @@ export function HomePage() {
         onFilterChange={handleFilterChange}
         plantCounts={plantCounts}
       />
-      <PlantList plants={filteredPlants} fetchPlants={fetchPlants} />
+      {plants.length === 0 ? (
+        <BlankSlate />
+      ) : (
+        <PlantList plants={filteredPlants} fetchPlants={fetchPlants} />
+      )}
     </div>
   );
 }

@@ -15,7 +15,7 @@ export function LandingPage() {
             <p className="text-h3 text-grey mb-6">
               Stop Killing Plants. Seriously.
             </p>
-            <p className="text-sub max-w-[600px] text-[var(--color-darkgreen)] mb-10">
+            <p className="text-sub max-w-[450px] text-[var(--color-darkgreen)] mb-10">
               Simply get watering reminders of your beloved greens — Plantish portions out water
               like a pro, never too much, never too little.
             </p>

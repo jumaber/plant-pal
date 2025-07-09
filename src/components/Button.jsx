@@ -12,7 +12,7 @@ export function Button({
   disabled = false,
   hoverColor = "hover:bg-[var(--color-lightgreen:)]",
 }) {
-  const classes = `flex ${width} justify-center radius-rounded text-center text-h3 font-bold py-[10px] ${paddingx} ${bgColor} ${textColor} ${hoverColor}`;
+  const classes = `flex ${width} justify-center radius-rounded text-center text-h4 font-bold py-2 ${paddingx} ${bgColor} ${textColor} ${hoverColor}`;
 
   if (to) {
     return (
