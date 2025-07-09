@@ -10,8 +10,9 @@ export function Button({
   type = "button",
   onClick,
   disabled = false,
+  hoverColor = "hover:bg-[var(--color-lightgreen:)]",
 }) {
-  const classes = `flex ${width} justify-center radius-rounded text-center text-h3 font-bold py-[10px] ${paddingx} ${bgColor} ${textColor}`;
+  const classes = `flex ${width} justify-center radius-rounded text-center text-h3 font-bold py-[10px] ${paddingx} ${bgColor} ${textColor} ${hoverColor}`;
 
   if (to) {
     return (
