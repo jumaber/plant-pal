@@ -48,8 +48,22 @@ export function AddPlantPage() {
   useEffect(() => {
     if (!id) return;
     fetch(`https://plantpal-backend-9iz1.onrender.com/plants/${id}`)
-    .then((res) => res.json())
-    .then((data) => {
+    // ─── Guard and auth-header for GET ───
+    const token = localStorage.getItem("token");
+    if (!token) {
+      return navigate("/login");
+    }
+    fetch(`https://plantpal-backend-9iz1.onrender.com/plants/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    .then((res) => {
+              if (res.status === 401) {
+                navigate("/login");
+                throw new Error("unauthorized");
+              }    
+              return res.json();
+            })
+            .then((data) => {
       setName(data.name || "");
         setScientificName(data.scientificName || "");
         setLocation(data.location || "");

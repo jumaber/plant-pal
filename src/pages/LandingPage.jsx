@@ -13,11 +13,11 @@ export function LandingPage() {
               Plantish
             </h1>
             <p className="text-h3 text-grey mb-6">
-              Stop Killing Plants. Seriously.
+              Stop Killing Your Plants. Seriously.
             </p>
             <p className="text-sub max-w-[450px] text-[var(--color-darkgreen)] mb-10">
-              Simply get watering reminders of your beloved greens — Plantish portions out water
-              like a pro, never too much, never too little.
+              Ping! Time to hydrate. You pour. Hit “Watered.”<br /> 
+              Watch them thrive — no sweat.
             </p>
             <Button to="/signup" text="Get Started — It’s Free" />
           </div>
@@ -36,7 +36,9 @@ export function LandingPage() {
           © 2025 Plantish. All rights reserved.{" "}
           <p className="ml-2text-[var(--color-grey)] max-w-[600px]">
             Are you already Plantish?{" "}
-            <NavLink className="font-bold text-[14px]" to="/login">Log in</NavLink>
+            <NavLink className="font-bold text-[14px]" to="/login">
+              Log in
+            </NavLink>
           </p>
         </footer>
       </main>

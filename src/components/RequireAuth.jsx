@@ -21,9 +21,10 @@ export function RequireAuth({ children }) {
   }
 
   if (!isAuthenticated) {
-    // Redirect to login, preserving the destination
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    // Redirect to login, preserving where we came from
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
+  // If we’re authenticated, render the protected children
   return children;
 }
