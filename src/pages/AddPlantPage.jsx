@@ -99,7 +99,7 @@ export function AddPlantPage() {
       ? `https://plantpal-backend-9iz1.onrender.com/plants/${id}`
       : `https://plantpal-backend-9iz1.onrender.com/plants`;
 
-    let uploadedImageUrl = "imagePreview";
+    let uploadedImageUrl = null;
     if (imageFile) {
       uploadedImageUrl = await uploadImageToCloudinary(imageFile);
     }

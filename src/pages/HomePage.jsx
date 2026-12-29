@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { PlantList } from "../components/PlantList";
 import { NavBar } from "../components/Navbar";
 import { FilterBar } from "../components/FilterBar";
+import { getFrequencyInDays } from "../utils/watering";
 
 export function HomePage() {
   const location = useLocation();
@@ -10,6 +11,7 @@ export function HomePage() {
   const queryFilter = new URLSearchParams(location.search).get("filter");
 
   const [plants, setPlants] = useState([]);
+  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
   const [selectedFilter, setSelectedFilter] = useState(queryFilter || "all");
 
   useEffect(() => {
@@ -21,9 +23,19 @@ export function HomePage() {
     fetch("https://plantpal-backend-9iz1.onrender.com/plants", {
       cache: "no-store",
     })
-      .then((res) => res.json())
-      .then((data) => setPlants(data))
-      .catch((err) => console.error("Failed to fetch plants:", err));
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        setPlants(data);
+        setStatus("ready");
+      })
+      .catch((err) => {
+        console.error("Failed to fetch plants:", err);
+        // Keep showing the plants we already have if only a refresh failed
+        setStatus((current) => (current === "ready" ? current : "error"));
+      });
   };
 
   useEffect(() => {
@@ -42,7 +54,7 @@ export function HomePage() {
         (today - lastWateredDate) / (1000 * 60 * 60 * 24)
       );
       const daysLeft = Math.max(
-        plant.wateringFrequencyDays - daysSinceWatered,
+        getFrequencyInDays(plant) - daysSinceWatered,
         0
       );
 
@@ -70,7 +82,7 @@ export function HomePage() {
         (today - lastWateredDate) / (1000 * 60 * 60 * 24)
       );
       const daysLeft = Math.max(
-        plant.wateringFrequencyDays - daysSinceWatered,
+        getFrequencyInDays(plant) - daysSinceWatered,
         0
       );
       return daysLeft === 0;
@@ -96,6 +108,16 @@ export function HomePage() {
         onFilterChange={handleFilterChange}
         plantCounts={plantCounts}
       />
+      {status === "loading" && (
+        <p role="status">
+          🌱 Waking up the plants… This can take up to a minute.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert">
+          The plants couldn’t be loaded. Please refresh the page to try again.
+        </p>
+      )}
       <PlantList plants={filteredPlants} fetchPlants={fetchPlants} />
     </div>
   );

@@ -1,4 +1,6 @@
 import { PlantCard } from "./PlantCard";
+import { getFrequencyInDays } from "../utils/watering";
+
 export function PlantList({ plants, fetchPlants }) {
   return (
     <div
@@ -16,7 +18,7 @@ export function PlantList({ plants, fetchPlants }) {
           name={plant.name}
           image={plant.photo}
           room={plant.room}
-          wateringFrequencyDays={plant.wateringFrequencyDays}
+          wateringFrequencyDays={getFrequencyInDays(plant)}
           thirstLevel={plant.thirstLevel}
           onWatered={fetchPlants}
           lastWatered={plant.lastWatered}

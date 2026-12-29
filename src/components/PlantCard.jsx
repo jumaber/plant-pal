@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ButtonCircle } from "./Button_Circle";
 import { WateringBar } from "./WateringBar";
 import { useState } from "react";
+import { getWaterDrops } from "../utils/watering";
 
 export function PlantCard({
   id,
@@ -13,10 +14,7 @@ export function PlantCard({
   thirstLevel = 2,
   onWatered,
 }) {
-  const waterAmount =
-    typeof thirstLevel === "string"
-      ? (thirstLevel.match(/💧/g) || []).join("")
-      : "💧".repeat(thirstLevel || 0); // Creates a string with 💧 repeated based on thirstLevel.
+  const waterAmount = getWaterDrops(thirstLevel);
 
   // Calculate days left until next watering
   const today = new Date(); // Gets the current date.

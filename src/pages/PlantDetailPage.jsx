@@ -6,6 +6,7 @@ import { ButtonNarrow } from "../components/ButtonNarrow";
 import { WateringBar } from "../components/WateringBar";
 import { ButtonCircle } from "../components/Button_Circle";
 import { ButtonNext } from "../components/Button_Next";
+import { getFrequencyInDays, getWaterDrops } from "../utils/watering";
 
 export function PlantDetailPage() {
   const { id } = useParams();
@@ -37,7 +38,8 @@ export function PlantDetailPage() {
 
   if (!plant) return <div>Loading...</div>;
 
-  const waterAmount = "💧".repeat(plant.thirstLevel ?? 0);
+  const waterAmount = getWaterDrops(plant.thirstLevel);
+  const frequencyInDays = getFrequencyInDays(plant);
 
   //Next and Previous plants
   const sortedPlants = allPlants.sort((a, b) => a.id - b.id);
@@ -55,7 +57,7 @@ export function PlantDetailPage() {
   const daysSinceWatered = Math.floor(
     (today - lastWateredDate) / (1000 * 60 * 60 * 24)
   );
-  const daysLeft = Math.max(plant.wateringFrequencyDays - daysSinceWatered, 0);
+  const daysLeft = Math.max(frequencyInDays - daysSinceWatered, 0);
 
   // Delete plant handler with confirmation
   const deletePlant = async () => {
@@ -171,11 +173,11 @@ export function PlantDetailPage() {
                     <h2 className="min-w-fit text-h5 text-[var(--color-grey)]">
                       Watering Needs
                     </h2>
-                    <div>Every {plant.wateringFrequencyDays} days</div>
+                    <div>Every {frequencyInDays} days</div>
                   </div>
                   <div className="flex flex-row gap-4">
                     <WateringBar
-                      frequency={plant.wateringFrequencyDays}
+                      frequency={frequencyInDays}
                       daysLeft={daysLeft}
                       waterAmount={waterAmount}
                     />
